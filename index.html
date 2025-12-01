@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Christmas Gift Draw</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        text-align: center;
+        background-image: url('https://images.unsplash.com/photo-1608889175123-8d5d9c6b4f29?auto=format&fit=crop&w=1400&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    .overlay {
+        background: rgba(0,0,0,0.55);
+        width: 100%;
+        min-height: 100vh;
+        padding: 30px 20px;
+        box-sizing: border-box;
+    }
+    h1 {
+        font-size: 2.3rem;
+        margin-top: 40px;
+        text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    }
+    select, button {
+        margin-top: 20px;
+        padding: 12px 15px;
+        font-size: 1.1rem;
+        border-radius: 10px;
+        border: none;
+    }
+    button {
+        background: #ff4444;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        margin-left: 10px;
+    }
+    #result {
+        margin-top: 25px;
+        font-size: 1.6rem;
+        font-weight: bold;
+        text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    }
+</style>
+</head>
+<body>
+
+<div class="overlay">
+    <h1>🎄 Christmas Gift Draw 🎁</h1>
+
+    <select id="personSelect">
+        <option value="">Choose your name</option>
+        <option>Sukilee</option>
+        <option>Choy</option>
+        <option>Ceylan</option>
+        <option>Iris</option>
+        <option>Jo</option>
+        <option>Gustavo</option>
+        <option>Vernita</option>
+        <option>Rolayne</option>
+        <option>Alibai</option>
+        <option>Kyrie</option>
+    </select>
+
+    <button onclick="drawGift()">Draw Gift Receiver</button>
+
+    <div id="result"></div>
+</div>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/18/audio_b42a0c869a.mp3?filename=christmas-is-coming-122195.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let names = ["Sukilee","Choy","Ceylan","Iris","Jo","Gustavo","Vernita","Rolayne","Alibai","Kyrie"];
+
+function drawGift() {
+    const user = document.getElementById("personSelect").value;
+    if (!user) {
+        document.getElementById("result").innerHTML = "Please select your name 🎅";
+        return;
+    }
+
+    let available = names.filter(n => n !== user);
+    if (available.length === 0) {
+        document.getElementById("result").innerHTML = "All names have already been drawn!";
+        return;
+    }
+
+    let chosen = available[Math.floor(Math.random() * available.length)];
+
+    names = names.filter(n => n !== chosen);
+
+    document.getElementById("result").innerHTML =
+        user + " will give a gift to 🎁 <br><span style='font-size:2rem'>" + chosen + "</span>";
+}
+</script>
+
+</body>
+</html>
